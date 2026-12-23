@@ -55,6 +55,7 @@ export default function ProjectsFocus() {
       if (i < 0 || (onStage && Math.abs(p - i) < 0.3)) return;
       const top = track.getBoundingClientRect().top + scrollY;
       window.scrollTo({ top: top + (i / (n - 1)) * (track.offsetHeight - innerHeight), behavior: "instant" });
+      update(); // show the focused project now, not a frame later
     };
     update();
     addEventListener("scroll", queue, { passive: true });
