@@ -4,7 +4,7 @@ import { asCapableDevice, watchErrors } from "./helpers";
 test("without WebGL the still lens stays, the page reads in full and nothing errors", async ({ page }) => {
   const errors = watchErrors(page);
   await asCapableDevice(page);
-  await page.goto("/");
+  await page.goto("./");
   await page.waitForTimeout(2000);
   await expect(page.locator("[data-hero-mode=poster]")).toBeAttached();
   await expect(page.locator("canvas")).toHaveCount(0);

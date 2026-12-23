@@ -27,7 +27,7 @@ async function settled(page: Page) {
 test("loads without console errors and draws the lens", async ({ page }) => {
   const errors = watchErrors(page);
   await asCapableDevice(page);
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator("[data-hero-mode=canvas]")).toBeAttached();
   await expect.poll(() => frames(page), { timeout: 30_000 }).toBeGreaterThan(5);
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
@@ -36,7 +36,7 @@ test("loads without console errors and draws the lens", async ({ page }) => {
 });
 
 test("hero shows the name, role and three working links", async ({ page, request }) => {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator("h1")).toHaveText("Ashwin Lakshminarasimhan");
   await expect(page.getByTestId("hero")).toContainText("AI security and computer vision");
   const hero = page.getByRole("navigation", { name: "Hero" });
@@ -49,7 +49,7 @@ test("hero shows the name, role and three working links", async ({ page, request
 });
 
 test("menu links reach their chapters, and the CV opens", async ({ page, request }) => {
-  await page.goto("/");
+  await page.goto("./");
   const menu = page.getByRole("navigation", { name: "Sections" });
   for (const [name, id] of [["Research", "research"], ["Experience", "experience"], ["Projects", "projects"], ["Contact", "contact"]]) {
     await expect(menu.getByRole("link", { name })).toHaveAttribute("href", `#${id}`);
@@ -60,7 +60,7 @@ test("menu links reach their chapters, and the CV opens", async ({ page, request
 });
 
 test("every link works: in-page targets exist, files load, outside links are the approved ones", async ({ page, request }) => {
-  await page.goto("/");
+  await page.goto("./");
   const hrefs = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")!));
   expect(hrefs.length).toBeGreaterThan(20);
   for (const h of new Set(hrefs)) {
@@ -79,7 +79,7 @@ test("every link works: in-page targets exist, files load, outside links are the
 });
 
 test("page contains no phone number", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   expect(await page.locator("body").innerText()).not.toMatch(PHONE_LIKE);
   const html = await page.content();
   expect(html).not.toMatch(/tel:\s*\+?\d/i);
@@ -87,7 +87,7 @@ test("page contains no phone number", async ({ page }) => {
 });
 
 test("each study has its headline, test condition, a visible limit and a full-study panel", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   for (const h of ["772 people.", "65.6% to 5.9% recall.", "54.1% vs 18.6% recall."]) {
     await expect(page.locator("#research h3", { hasText: h })).toHaveCount(1);
   }
@@ -97,7 +97,7 @@ test("each study has its headline, test condition, a visible limit and a full-st
 });
 
 test("the full-study panel opens solid over the page, keeps limits visible, and closes with Close or Escape", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const more = page.locator("details.study-more").first();
   const summary = more.locator(":scope > summary");
   await summary.scrollIntoViewIfNeeded();
@@ -127,7 +127,7 @@ test("the full-study panel opens solid over the page, keeps limits visible, and 
 });
 
 test("the redrawn charts show their data in every panel", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const ids = ["fisheye-chart", "detector-chart", "rapid-chart"];
   const panels = page.locator("details.study-more");
   for (let i = 0; i < STUDIES.length; i++) {
@@ -155,7 +155,7 @@ async function openFisheyePanel(page: Page) {
 }
 
 test("fisheye chart spans the card's content width, below the finding", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const card = await openFisheyePanel(page);
   const chart = card.getByTestId("fisheye-chart");
   await chart.scrollIntoViewIfNeeded();
@@ -166,7 +166,7 @@ test("fisheye chart spans the card's content width, below the finding", async ({
 
 test("fisheye chart panels stack on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("./");
   const card = await openFisheyePanel(page);
   const panels = card.getByTestId("fisheye-chart").locator("[data-panel]");
   await expect(panels).toHaveCount(2);
@@ -177,7 +177,7 @@ test("fisheye chart panels stack on a phone", async ({ page }) => {
 
 test("keyboard: the skip link comes first and every focused element can be seen", async ({ page }) => {
   test.setTimeout(180_000);
-  await page.goto("/");
+  await page.goto("./");
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to research" });
   await expect(skip).toBeFocused();
@@ -203,7 +203,7 @@ test("keyboard: the skip link comes first and every focused element can be seen"
 
 test("the live lens tilts toward the cursor, and stops drawing while the tab is hidden", async ({ page }) => {
   await asCapableDevice(page);
-  await page.goto("/");
+  await page.goto("./");
   const canvas = page.locator("canvas");
   await expect(canvas).toBeAttached({ timeout: 15_000 });
   await expect.poll(() => frames(page), { timeout: 30_000 }).toBeGreaterThan(30);
@@ -224,13 +224,13 @@ test("the live lens tilts toward the cursor, and stops drawing while the tab is 
 });
 
 test("declares a favicon that loads", async ({ page, request }) => {
-  await page.goto("/");
+  await page.goto("./");
   const icon = await page.locator('link[rel="icon"]').first().getAttribute("href");
   expect((await request.get(icon!)).status()).toBe(200);
 });
 
 test("declares a description and a 1200x630 share image for link previews", async ({ page, request }) => {
-  await page.goto("/");
+  await page.goto("./");
   const meta = (sel: string) => page.locator(sel).first().getAttribute("content");
   expect(await meta('meta[name="description"]')).toBeTruthy();
   expect(await meta('meta[property="og:title"]')).toBe("Ashwin Lakshminarasimhan | AI Security and Computer Vision");
@@ -240,7 +240,7 @@ test("declares a description and a 1200x630 share image for link previews", asyn
   expect(await meta('meta[property="og:image:height"]')).toBe("630");
   expect(await meta('meta[property="og:image:alt"]')).toBeTruthy();
   const image = new URL((await meta('meta[property="og:image"]'))!);
-  expect(image.origin).toBe("https://ashwin-projects.github.io"); // the live address, so LinkedIn can fetch it
+  expect(image.href).toBe("https://ashwin-projects.github.io/ashwin/share.png"); // the live address, so LinkedIn can fetch it
   expect(image.pathname).toMatch(/\/share\.png$/);
   expect(await meta('meta[name="twitter:image"]')).toBe(image.href);
   const res = await request.get(image.pathname);
@@ -248,11 +248,31 @@ test("declares a description and a 1200x630 share image for link previews", asyn
   expect(res.headers()["content-type"]).toContain("image/png");
 });
 
+test("served from /ashwin/: fonts, images, the CV and the share image load there, and a wrong address gets the 404 page", async ({ page, request, baseURL }) => {
+  const host = new URL(baseURL!).host;
+  const local: string[] = [];
+  page.on("response", (r) => { const u = new URL(r.url()); if (u.host === host) local.push(`${r.status()} ${u.pathname}`); });
+  await asCapableDevice(page);
+  await page.goto("./");
+  await page.waitForLoadState("networkidle");
+  expect(local.filter((r) => !/^(200|304) \/ashwin\//.test(r))).toEqual([]);
+  expect(local.some((r) => r.endsWith(".woff2")), "fonts").toBe(true);
+  expect(local.some((r) => /\.(jpg|png)$/.test(r)), "images").toBe(true);
+  for (const f of ["Ashwin_Lakshminarasimhan_CV.pdf", "share.png", "hero-poster.jpg", "hero-poster-portrait.jpg", "projects/prepline-overview.png", "icon.svg"]) {
+    expect((await request.get(`/ashwin/${f}`)).status(), f).toBe(200);
+  }
+  expect((await request.get("/share.png")).status(), "nothing at the site root").toBe(404);
+  const missing = await page.goto("./no-such-page/");
+  expect(missing!.status()).toBe(404);
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("main a")).toHaveAttribute("href", "/ashwin/");
+});
+
 test.describe("widths from 320 to 1920 px", () => {
   for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1024, 1366], [1280, 800], [1440, 900], [1920, 1080]]) {
     test(`no sideways scrolling at ${w}px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
-      await page.goto("/");
+      await page.goto("./");
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
       const body = await page.locator("body").evaluate((b) => getComputedStyle(b).fontSize);
       expect(parseFloat(body)).toBeGreaterThanOrEqual(17);
@@ -265,7 +285,7 @@ test.describe("reduced motion", () => {
   test("shows the still lens, no canvas, and every chapter in ordinary page flow", async ({ page }) => {
     const errors = watchErrors(page);
     await asCapableDevice(page);
-    await page.goto("/");
+    await page.goto("./");
     await page.waitForTimeout(1500);
     await expect(page.locator("[data-hero-mode=poster]")).toBeAttached();
     await expect(page.locator("canvas")).toHaveCount(0);
@@ -279,7 +299,7 @@ test.describe("reduced motion", () => {
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("shows the still lens, the hero links, the studies with their full cards, and the contact links", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("./");
     await expect(page.locator("h1")).toHaveText("Ashwin Lakshminarasimhan");
     await expect(page.getByRole("navigation", { name: "Hero" }).getByRole("link")).toHaveCount(3);
     expect(await page.locator("[data-hero-mode=poster] img").evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
