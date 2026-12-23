@@ -1,4 +1,5 @@
 import Hero from "@/components/hero/Hero";
+import AnchorLanding from "@/components/journey/AnchorLanding";
 import CalmChapter from "@/components/journey/CalmChapter";
 import ContactChapter from "@/components/journey/ContactChapter";
 import Menu from "@/components/journey/Menu";
@@ -27,6 +28,7 @@ export default function Home() {
         <ContactChapter />
       </main>
       <Reveals />
+      <AnchorLanding />
       <ProjectsFocus />
     </>
   );

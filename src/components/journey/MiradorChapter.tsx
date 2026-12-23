@@ -18,7 +18,7 @@ export default function MiradorChapter() {
       {/* Taller than one screen: the camera flies through the barrel while the title is on screen. */}
       <div className="mx-auto flex min-h-[160svh] max-w-7xl flex-col justify-center px-6 py-24 sm:px-10 lg:flex-row lg:items-center lg:justify-start">
         <LensWindow className="mb-10" />
-        <div data-reveal className="readable max-w-[40rem]">
+        <div data-reveal data-landing className="readable max-w-[40rem]">
           <h2 id="experience-h" className="text-[1.0625rem] font-normal text-label">{heading}</h2>
           <p className="mt-5 text-[clamp(2.4rem,5vw,4.25rem)] font-light leading-[1.04] tracking-[-0.03em] [font-family:var(--font-heading)]">{m.org}</p>
           <div className="mt-8 h-px w-16 bg-accent/70" aria-hidden />

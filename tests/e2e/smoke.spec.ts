@@ -422,6 +422,55 @@ test.describe("widths from 320 to 1920 px", () => {
   }
 });
 
+// ---- Landing: a jump to a section shows the section's main text ------------------------------------------------
+// The menu links, the keyboard and a direct address such as /#contact must all arrive where the section's main text
+// (the block marked data-landing: its label or heading, its lines, its links) is fully on screen, below the menu and
+// in focus. Before this was checked, /#contact on a wide screen stopped at an empty gap with only the lens showing.
+const SECTIONS: [id: string, name: string][] = [["research", "Research"], ["experience", "Experience"], ["projects", "Projects"], ["contact", "Contact"]];
+const SCREENS: [label: string, width: number, height: number][] = [
+  ["desktop 1280x720", 1280, 720], ["desktop 1440x900", 1440, 900], ["desktop 1920x1080", 1920, 1080],
+  ["phone 390x844", 390, 844], ["phone 360x800", 360, 800],
+];
+type Shown = { text: string; ok: boolean; top: number; bottom: number };
+// Each line, heading and link of the section's main text: fully inside the screen below the menu, and fully opaque.
+const mainTextShown = (page: Page, id: string) => page.evaluate((id) => {
+  const header = document.querySelector("header")!.getBoundingClientRect().bottom;
+  const block = document.getElementById(id)!.querySelector("[data-landing]")!;
+  const parts = [...block.querySelectorAll(":scope > p, :scope > h2, :scope > h3, :scope > ul a, :scope > a, :scope > details > summary")];
+  return parts.filter((el) => el.getClientRects().length).map((el): Shown => {
+    const r = el.getBoundingClientRect();
+    let opacity = 1;
+    for (let n: Element | null = el; n; n = n.parentElement) opacity *= parseFloat(getComputedStyle(n).opacity);
+    return { text: el.textContent!.trim().slice(0, 30), ok: r.top >= header - 1 && r.bottom <= innerHeight + 1 && r.width > 0 && opacity > 0.95, top: Math.round(r.top), bottom: Math.round(r.bottom) };
+  });
+}, id);
+
+test.describe("landing on a section shows its main text", () => {
+  for (const [label, width, height] of SCREENS) {
+    for (const [id, name] of SECTIONS) {
+      for (const how of ["menu click", "menu keyboard", "direct address"] as const) {
+        test(`${label}: ${name}, by ${how}`, async ({ page }) => {
+          await page.setViewportSize({ width, height });
+          await asCapableDevice(page);
+          if (how === "direct address") {
+            await page.goto(`./#${id}`);
+          } else {
+            await page.goto("./");
+            await page.waitForTimeout(800);
+            const link = page.getByRole("navigation", { name: "Sections" }).locator(`a[href="#${id}"]`);
+            if (how === "menu click") await link.click();
+            else { await link.focus(); await page.keyboard.press("Enter"); }
+          }
+          await settled(page);
+          // Fade-ins take a moment after the page stops moving.
+          await expect.poll(async () => (await mainTextShown(page, id)).filter((x) => !x.ok), { timeout: 8000, message: `${name} text not fully shown` }).toEqual([]);
+          expect((await mainTextShown(page, id)).length, "the main text was found").toBeGreaterThanOrEqual(3);
+        });
+      }
+    }
+  }
+});
+
 // ---- Planned research: no lens scale mark behind the words ------------------------------------------------------
 // On wide screens the engraved scale on the barrel passes behind this text. The text is made transparent (the ink
 // behind it stays), the screen is photographed and the brightest pixel under every line is measured: the scale's

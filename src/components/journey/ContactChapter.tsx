@@ -10,7 +10,7 @@ export default function ContactChapter() {
       <div className="contact-gap" aria-hidden />
       <div id="contact" className="contact-screen mx-auto flex max-w-7xl flex-col justify-end px-6 pb-[14svh] pt-20 sm:px-10 lg:flex-row lg:items-center lg:justify-start lg:pb-0 lg:pt-24">
         <LensWindow fill className="mb-8" />
-        <div data-reveal className="readable max-w-[34rem]">
+        <div data-reveal data-landing className="readable max-w-[34rem]">
           <h2 id="contact-h" className="sr-only">{c.heading}</h2>
           <p className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-light leading-[1.3] tracking-[-0.01em]">{c.line}</p>
           <div className="mt-8 h-px w-16 bg-accent/70" aria-hidden />

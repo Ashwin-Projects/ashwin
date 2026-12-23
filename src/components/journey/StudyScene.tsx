@@ -17,7 +17,7 @@ export default function StudyScene({ study }: { study: Study }) {
       <div className="study-pin">
         <div className="mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-6 pb-10 pt-16 sm:px-10 lg:flex-row lg:items-center lg:justify-start lg:pb-0 lg:pt-24">
           <LensWindow fill className="mb-6" />
-          <div className="readable max-w-[31rem]">
+          <div data-landing className="readable max-w-[31rem]">
             <p className="text-[1.0625rem] text-label">{sc.label}</p>
             <h3 className="mt-5 text-[clamp(2.4rem,5vw,4.5rem)] font-light leading-[1.04] tracking-[-0.03em] text-ink-text">
               {lines.map((l) => <span key={l} className="block">{l}</span>)}

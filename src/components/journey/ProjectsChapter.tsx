@@ -81,7 +81,7 @@ export default function ProjectsChapter() {
           return (
             <article key={c.name} className="project-slide" data-slide={i} aria-label={c.name}>
               <div className="projects-grid grid w-full grid-cols-[minmax(0,1fr)] items-center gap-10 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] lg:gap-14">
-                <div className="max-w-[28rem]">
+                <div className="max-w-[28rem]" {...(i === 0 ? { "data-landing": "" } : {})}>
                   {i === 0 && <p className="mb-4 text-[1.0625rem] text-label" aria-hidden>{heading}</p>}
                   <h3 className="text-[clamp(2rem,3.4vw,3rem)] font-light leading-[1.05] tracking-[-0.025em]">{c.name}</h3>
                   <div className="mt-6 h-px w-12 bg-accent/60" aria-hidden />
