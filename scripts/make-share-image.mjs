@@ -1,10 +1,10 @@
 // Render the 1200x630 link-preview image (public/share.png): the real lens in its hero pose from the built site,
 // with the name and role set in the site's own fonts. Nothing is drawn by hand; the lens is a screenshot of the scene.
-// Usage: build, serve out/, then: node scripts/make-share-image.mjs [http://localhost:4174]
+// Usage: build, run node scripts/serve-pages.mjs 4174, then: node scripts/make-share-image.mjs [http://localhost:4174/ashwin/]
 // Uses the real GPU (ANGLE on Direct3D 11); the software renderer is far too slow for the glass.
 import { chromium } from "@playwright/test";
 
-const url = process.argv[2] ?? "http://localhost:4174";
+const url = process.argv[2] ?? "http://localhost:4174/ashwin/";
 const browser = await chromium.launch({ args: ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"] });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 await page.addInitScript(() => {
