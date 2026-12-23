@@ -108,6 +108,7 @@ test("the full-study panel opens solid over the page, keeps limits visible, and 
   const card = panel.locator("article#fisheye-distortion");
   await expect(card.locator("h3")).toHaveText("Does fisheye distortion add adversarial vulnerability beyond smaller apparent size?");
   await expect(card.getByTestId("limits")).toBeVisible();
+  await expect(card.getByRole("link", { name: "Paper (PDF)" })).toHaveAttribute("href", "https://github.com/Ashwin-Projects/yolo-fisheye-reliability/blob/main/paper/paper.pdf");
   await expect(card.getByRole("link", { name: "Paper and results" })).toHaveAttribute("href", "https://github.com/Ashwin-Projects/yolo-fisheye-reliability");
   await expect(card.getByRole("link", { name: "Code" })).toHaveAttribute("href", "https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/tree/rapid-comparison-protocol");
   // Full numbers stay folded until asked for.

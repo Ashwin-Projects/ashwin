@@ -141,6 +141,7 @@ export const site = {
           note: "Confidence-adjusted regression intercept, edge vs same size at centre: \u22120.0165 (95% CI [\u22120.0247, \u22120.0082]).",
         },
         links: [
+          { label: "Paper (PDF)", href: `${GH}/yolo-fisheye-reliability/blob/main/paper/paper.pdf` },
           { label: "Paper and results", href: `${GH}/yolo-fisheye-reliability` },
           { label: "Code", href: `${GH}/yolo-reliability-shift-attacks/tree/rapid-comparison-protocol` },
         ],
