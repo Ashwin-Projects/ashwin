@@ -26,7 +26,10 @@ export default function ContactChapter() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-[1.0625rem] text-ink-muted">{c.email}</p>
+          {/* On narrow phones the address breaks after the @, and anywhere else only if it must. */}
+          <p className="mt-6 text-[1.0625rem] text-ink-muted [overflow-wrap:anywhere]">
+            {c.email.split("@")[0]}@<wbr />{c.email.split("@")[1]}
+          </p>
         </div>
       </div>
     </section>

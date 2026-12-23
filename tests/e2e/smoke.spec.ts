@@ -340,6 +340,27 @@ test.describe("on a phone", () => {
     await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
   });
 
+  for (const width of [320, 360]) {
+    test(`Contact text, including the email address, is not cut off at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto("./");
+      // Measures the text inside each element, not only its box: a long unbroken address can spill past its box.
+      const cut = await page.locator("#contact").evaluate((sec) =>
+        [...sec.querySelectorAll("p, a, li")]
+          .filter((el) => !el.closest(".sr-only") && el.textContent!.trim())
+          .filter((el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const r = range.getBoundingClientRect();
+            return r.right > innerWidth + 0.5 || el.scrollWidth > el.clientWidth + 1;
+          })
+          .map((el) => el.textContent!.trim().slice(0, 40)),
+      );
+      expect(cut).toEqual([]);
+      await expect(page.locator("#contact").getByText("ashwinlakshminarasimhan46@gmail.com")).toBeVisible();
+    });
+  }
+
   test("Parsley's terminal, study status lines, chart labels and table text are at least 15px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto("./");
