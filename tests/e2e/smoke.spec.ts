@@ -269,6 +269,43 @@ test("served from /ashwin/: fonts, images, the CV and the share image load there
   await expect(page.locator("main a")).toHaveAttribute("href", "/ashwin/");
 });
 
+// Ashwin's professional wording (2026-12-23): every new line is on the page, and none of the old casual ones.
+const NEW_WORDING = [
+  "CSE undergrad researching where and why vision models fail.",
+  "Research focus",
+  "Camera systems that count people in shops, offices and stations can fail when an image is altered in ways a person would not notice. They can also miss people in images from wide-angle fisheye lenses. I study when and why these failures occur, with the aim of making such systems more reliable.",
+  "Areas: adversarial robustness, distribution shift and reliability of object detectors.",
+  "Planned research",
+  "Typographic and scene-text attacks on vision-language models, where text in a scene, such as a sign or a note, can mislead the model.",
+  "Research approach",
+  "Design before implementation. Each study begins with a written plan covering the question, method and analysis.",
+  "Pre-registered confirmatory experiments. After any exploratory pilot and before the main run, the analysis plan and decision rule are fixed in timestamped git commits (not an external registry). Pilot results are reported separately.",
+  "Review and reproducibility. Code and papers go through separate AI-assisted reviews, identified problems are logged, and reported numbers can be traced to committed result files.",
+  "Three studies on how and when person detectors fail.",
+  "Does detector confidence indicate missed people?",
+  "Missed detections",
+  "and verifies its own output",
+  "My contribution:",
+  "detects duplicate photos",
+  "For questions about my research, please get in touch.",
+];
+const OLD_WORDING = [
+  "obsessed", "What I do", "For specialists", "How I work", "Does a person detector know", "Detector misses",
+  "checks its own output", "trust it", "My part:", "catches duplicate", "Questions about my research?", "Email me.",
+  "Three studies of where", "Nothing here",
+];
+test("professional wording: every new line is shown and no old phrase remains, on the page and the 404 page", async ({ page }) => {
+  await page.goto("./");
+  const text = (await page.evaluate(() => document.body.textContent ?? "")).replace(/\s+/g, " ");
+  for (const s of NEW_WORDING) expect(text, s).toContain(s);
+  await expect(page.locator("#about").getByText("Planned research", { exact: true })).toHaveCount(1);
+  const html = await page.content();
+  for (const s of OLD_WORDING) expect(html.toLowerCase(), s).not.toContain(s.toLowerCase());
+  await page.goto("./no-such-page/");
+  await expect(page.locator("h1")).toHaveText("Page not found");
+  expect(await page.content()).not.toContain("Nothing here");
+});
+
 test.describe("on a phone", () => {
   for (const width of [320, 360, 390, 414]) {
     test(`menu shows every section (Experience as Work) with nothing cut off at ${width}px`, async ({ page }) => {

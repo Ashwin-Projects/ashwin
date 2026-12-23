@@ -41,7 +41,7 @@ export const site = {
   hero: {
     name: "Ashwin Lakshminarasimhan",
     role: "AI security and computer vision",
-    tagline: "CSE undergrad obsessed with finding where vision models break.",
+    tagline: "CSE undergrad researching where and why vision models fail.",
     links: [
       { label: "Research", href: "#research" },
       { label: "CV", href: "/Ashwin_Lakshminarasimhan_CV.pdf" },
@@ -57,25 +57,25 @@ export const site = {
   ] satisfies NavLink[],
 
   about: {
-    heading: "What I do",
+    heading: "Research focus",
     body:
-      "AI cameras that count people in shops, offices and stations can be fooled by tiny image changes that a person would never notice. They can also get confused by wide-angle \"fisheye\" lenses that bend the picture. I measure when and why this happens, so that these systems can be made more reliable.",
-    forSpecialists:
-      "For specialists: adversarial robustness, distribution shift and reliability of object detectors and vision-language models.",
-    nextHeading: "Next",
-    next:
-      "Typographic and scene-text attacks on vision-language models: AI that reads images can be misled by text written in the scene, such as a sign or a note.",
-    howIWorkHeading: "How I work",
-    howIWork: [
-      "Design documents before code. Each study starts with a written plan of the question, method and analysis.",
-      "Pre-registered confirmatory experiments. The analysis plan and decision rule are committed as timestamped git commits after any exploratory pilot and before the main run (not an external registry), and pilot results are reported separately.",
-      "Separate AI-assisted reviews and reproducible results. Code and papers are checked in separate AI-assisted reviews, every problem found is logged, and the reported numbers can be traced to committed result files.",
+      "Camera systems that count people in shops, offices and stations can fail when an image is altered in ways a person would not notice. They can also miss people in images from wide-angle fisheye lenses. I study when and why these failures occur, with the aim of making such systems more reliable.",
+    areas:
+      "Areas: adversarial robustness, distribution shift and reliability of object detectors.",
+    plannedHeading: "Planned research",
+    planned:
+      "Typographic and scene-text attacks on vision-language models, where text in a scene, such as a sign or a note, can mislead the model.",
+    approachHeading: "Research approach",
+    approach: [
+      "Design before implementation. Each study begins with a written plan covering the question, method and analysis.",
+      "Pre-registered confirmatory experiments. After any exploratory pilot and before the main run, the analysis plan and decision rule are fixed in timestamped git commits (not an external registry). Pilot results are reported separately.",
+      "Review and reproducibility. Code and papers go through separate AI-assisted reviews, identified problems are logged, and reported numbers can be traced to committed result files.",
     ],
   },
 
   research: {
     heading: "Research",
-    intro: "Three studies of where person detectors fail.",
+    intro: "Three studies on how and when person detectors fail.",
     studies: [
       {
         id: "fisheye-distortion",
@@ -149,7 +149,7 @@ export const site = {
       },
       {
         id: "detector-misses",
-        title: "Does a person detector know what it misses?",
+        title: "Does detector confidence indicate missed people?",
         status: "Preliminary results (report PDF on GitHub), not peer reviewed \u00b7 3 November 2026",
         question:
           "When image quality drops, does the detector\u2019s confidence warn us that it is missing people?",
@@ -163,7 +163,7 @@ export const site = {
         limits:
           "One small model, 500 images (100 for the attack) and no confidence intervals; synthetic fisheye. The attacker was non-adaptive: it was not built to survive simple input changes such as flipping or resizing the image, which partly undid the attack here. An attack designed to survive those changes would likely defeat them.",
         scene: {
-          label: "Detector misses",
+          label: "Missed detections",
           headline: "65.6% to 5.9% recall.",
           condition:
             "YOLO11n person recall at confidence \u2265 0.25, matched at IoU \u2265 0.5, on 500 COCO val2017 images: clean, then the worst of 14 synthetic image changes (JPEG quality 5). Precision stayed between 74.7% and 87.3%, and confidence did not reliably warn of missed people.",
@@ -274,7 +274,7 @@ export const site = {
       },
       {
         name: "Parsley",
-        line: "Turns plain-English instructions into code in a small, formally specified language, and checks its own output instead of asking you to trust it.",
+        line: "Turns plain-English instructions into code in a small, formally specified language, and verifies its own output.",
         terminal: {
           lines: [
             "PARSLEY: real pipeline demonstration (scripted clarification replies)",
@@ -297,7 +297,7 @@ export const site = {
           sourceUrl: `${GH}/parsley/blob/main/docs/demo-transcript.txt`,
         },
         summary:
-          "Turns plain-English instructions into code in a small, formally specified language, and checks its own output instead of asking you to trust it. On frozen held-out inputs: exact match on 104 of 118 cases (88.1%), and no crashes across 168 inputs.",
+          "Turns plain-English instructions into code in a small, formally specified language, and verifies its own output. On frozen held-out inputs: exact match on 104 of 118 cases (88.1%), and no crashes across 168 inputs.",
         stack: ["Python", "Compiler design"],
         href: `${GH}/parsley`,
       },
@@ -318,8 +318,8 @@ export const site = {
         name: "Drip Script",
         line: "A vision-based wardrobe and outfit recommender.",
         summary:
-          "A vision-based wardrobe and outfit recommender. It tags clothing photos by merging a pretrained clothing classifier with BLIP captions, then ranks outfits by style and occasion using FashionCLIP embeddings and colour harmony. Perceptual hashing catches duplicate photos.",
-        role: "Team project. My part: the image-tagging and outfit-scoring backend and the 229 tests that cover it.",
+          "A vision-based wardrobe and outfit recommender. It tags clothing photos by merging a pretrained clothing classifier with BLIP captions, then ranks outfits by style and occasion using FashionCLIP embeddings and colour harmony. Perceptual hashing detects duplicate photos.",
+        role: "Team project. My contribution: the image-tagging and outfit-scoring backend and the 229 tests that cover it.",
         stack: ["Python", "BLIP", "FashionCLIP"],
         href: "https://github.com/Shaurr0/DripScript",
       },
@@ -360,7 +360,7 @@ export const site = {
 
   contact: {
     heading: "Contact",
-    line: "Questions about my research? Email me.",
+    line: "For questions about my research, please get in touch.",
     email: "ashwinlakshminarasimhan46@gmail.com",
     links: [
       { label: "Email", href: "mailto:ashwinlakshminarasimhan46@gmail.com" },
@@ -370,7 +370,7 @@ export const site = {
   },
 
   notFound: {
-    heading: "Nothing here",
+    heading: "Page not found",
     body: "This page does not exist.",
     back: "Back to the home page",
   },

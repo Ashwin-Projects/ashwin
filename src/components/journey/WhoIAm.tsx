@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 import LensWindow from "@/components/journey/LensWindow";
 
-// Chapter 2: while the camera moves slowly along the barrel, What I do, Next and How I work come into focus
+// Chapter 2: while the camera moves slowly along the barrel, Research focus, Planned research and Research approach come into focus
 // one at a time, each in its own screen of clear space on the left.
 export default function WhoIAm() {
   const a = site.about;
@@ -19,14 +19,14 @@ export default function WhoIAm() {
     <section id="about" data-stage="1" aria-label="Who I am" className="text-ink-text">
       <Block label={a.heading}>
         <p className="mt-7 text-[clamp(1.5rem,2.4vw,2rem)] font-light leading-[1.35] tracking-[-0.01em]">{a.body}</p>
-        <p className="mt-6 text-[1.0625rem] leading-[1.7] text-ink-muted">{a.forSpecialists}</p>
+        <p className="mt-6 text-[1.0625rem] leading-[1.7] text-ink-muted">{a.areas}</p>
       </Block>
-      <Block label={a.nextHeading}>
-        <p className="mt-7 text-[clamp(1.5rem,2.4vw,2rem)] font-light leading-[1.35] tracking-[-0.01em]">{a.next}</p>
+      <Block label={a.plannedHeading}>
+        <p className="mt-7 text-[clamp(1.5rem,2.4vw,2rem)] font-light leading-[1.35] tracking-[-0.01em]">{a.planned}</p>
       </Block>
-      <Block label={a.howIWorkHeading}>
+      <Block label={a.approachHeading}>
         <ol className="mt-7 space-y-6">
-          {a.howIWork.map((line, i) => {
+          {a.approach.map((line, i) => {
             const [lead, ...rest] = line.split(". ");
             return (
               <li key={i} className="grid grid-cols-[2rem_1fr] gap-x-3 border-t border-ink-text/15 pt-5">
