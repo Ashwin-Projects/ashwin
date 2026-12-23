@@ -51,7 +51,11 @@ export default function ResearchCard({ study }: { study: Study }) {
           <div className="mt-4 space-y-3 text-muted">
             {definition && <p>{definition}</p>}
             {fullNumbers && (
-              <div className="overflow-x-auto">
+              // A narrow screen shows the table in a box that scrolls sideways: it takes keyboard focus (arrow keys
+              // scroll it, the site's focus ring shows), has a name, and says so in a line shown only while it is narrow.
+              <div className="@container">
+                <p className="mb-2 text-[0.9375rem] @min-[40rem]:hidden">Scroll sideways to see every column.</p>
+                <div role="region" aria-label="Full numbers table, scrolls sideways" tabIndex={0} className="overflow-x-auto">
                 <table className="w-full min-w-[40rem] border-collapse text-left text-[0.9375rem] tabular-nums">
                   <caption className="mb-2 text-left">{fullNumbers.caption}</caption>
                   <thead>
@@ -69,6 +73,7 @@ export default function ResearchCard({ study }: { study: Study }) {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
             )}
             {fullNumbers?.note && <p>{fullNumbers.note}</p>}

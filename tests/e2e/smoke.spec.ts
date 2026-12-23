@@ -269,6 +269,26 @@ test("served from /ashwin/: fonts, images, the CV and the share image load there
   await expect(page.locator("main a")).toHaveAttribute("href", "/ashwin/");
 });
 
+test.describe("on a phone", () => {
+  test("the Full numbers table scrolls by keyboard, with a label and a visible focus ring", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto("./");
+    const card = await openFisheyePanel(page);
+    const full = card.locator("details");
+    await full.locator("summary").click();
+    await full.locator("summary").focus();
+    await page.keyboard.press("Tab");
+    const region = full.getByRole("region");
+    await expect(region).toBeFocused();
+    await expect(region).toHaveAccessibleName(/Full numbers table/);
+    await expect(full.getByText("Scroll sideways to see every column.")).toBeVisible();
+    expect(await region.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe("none");
+    for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowRight");
+    await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  });
+
+});
+
 test.describe("widths from 320 to 1920 px", () => {
   for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1024, 1366], [1280, 800], [1440, 900], [1920, 1080]]) {
     test(`no sideways scrolling at ${w}px`, async ({ page }) => {
