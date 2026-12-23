@@ -18,7 +18,7 @@ export default function WhoIAm() {
   return (
     <section id="about" data-stage="1" aria-label="Who I am" className="text-ink-text">
       <Block label={a.heading}>
-        <p className="mt-7 text-[clamp(1.5rem,2.4vw,2rem)] font-light leading-[1.35] tracking-[-0.01em]">{a.body}</p>
+        <p className="mt-7 max-w-[30rem] text-[clamp(1.5rem,2.4vw,2rem)] font-light leading-[1.35] tracking-[-0.01em]">{a.body}</p>
         <p className="mt-6 text-[1.0625rem] leading-[1.7] text-ink-muted">{a.areas}</p>
       </Block>
       <Block label={a.plannedHeading}>
