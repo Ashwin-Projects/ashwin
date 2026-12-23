@@ -1,0 +1,88 @@
+{
+  "source": {
+    "repo": "Ashwin-Projects/yolo-reliability-shift-attacks",
+    "branch": "rapid-comparison-protocol",
+    "commit": "63fc508",
+    "files": [
+      "targets.csv",
+      "summary.csv",
+      "summary_confidence_control.csv"
+    ]
+  },
+  "n": 772,
+  "histogram": {
+    "binWidth": 0.02,
+    "min": -0.4,
+    "max": 0.4,
+    "counts": [
+      5,
+      0,
+      1,
+      3,
+      6,
+      8,
+      3,
+      7,
+      5,
+      5,
+      8,
+      10,
+      7,
+      20,
+      19,
+      30,
+      29,
+      53,
+      81,
+      181,
+      119,
+      49,
+      31,
+      19,
+      16,
+      12,
+      7,
+      7,
+      9,
+      3,
+      2,
+      1,
+      3,
+      0,
+      2,
+      1,
+      0,
+      0,
+      1,
+      9
+    ],
+    "outside": 12
+  },
+  "primary": {
+    "value": -0.009186824300559237,
+    "low": -0.011514062136411669,
+    "high": -0.005183009112952278
+  },
+  "estimates": {
+    "edgeVsSameSizeMedian": {
+      "value": -0.009186824300559237,
+      "low": -0.011514062136411669,
+      "high": -0.005183009112952278
+    },
+    "edgeVsSameSizeIntercept": {
+      "value": -0.01646845918794851,
+      "low": -0.02470758876278893,
+      "high": -0.008229329613108089
+    },
+    "edgeVsOriginalMedian": {
+      "value": -0.019031334472820162,
+      "low": -0.02562824681401253,
+      "high": -0.014667239971458912
+    },
+    "sameSizeVsOriginalMedian": {
+      "value": -0.012287661330774427,
+      "low": -0.014902229944709688,
+      "high": -0.008205905188806352
+    }
+  }
+}

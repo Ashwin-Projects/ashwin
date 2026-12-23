@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* Wide layout (text on one side, the lens on the other): screens at least 1024px wide that are not portrait.
+   Portrait screens of any width (phones, portrait tablets) use the phone layout with lens windows, so text never
+   sits over the lens. The same rule is used by the media queries below and the lens scene (w / h < 0.9 is portrait). */
+@custom-variant lg (@media (min-width: 1024px) and (min-aspect-ratio: 9/10));
+
+/* Design tokens. Deep warm ink, warm ivory text; colour comes from the light on the lens:
+   champagne amber is the main accent, dusty rose second, ice blue sparingly. */
+@theme {
+  --color-ink: #080707;        /* deep warm ink (background; the scene adds the soft falloff) */
+  --color-ink-text: #efe6d6;   /* warm ivory text */
+  --color-ink-muted: #b5a994;  /* secondary text on ink */
+  --color-accent: #e2bf8a;     /* champagne amber: links, focus, the one strong colour */
+  --color-accent-2: #d8a5a1;   /* dusty rose */
+  --color-ice: #a9c7dc;        /* ice blue, sparingly */
+  --color-label: #b5a994;      /* small labels above headings */
+  --color-signal: #e2bf8a;     /* older name for the accent, used by components not yet restyled */
+  --color-signal-ink: #7a5a2c;
+  --color-paper: #f6f4ef;      /* older light tokens, used by components not yet restyled */
+  --color-text: #1a1c1f;
+  --color-muted: #4f5560;
+  --color-rule: #d9d5cc;
+  --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+/* Nothing may widen the page (the soft ink falloff behind text reaches past the screen edge); clip, not hidden,
+   so pinned scenes keep working. */
+html, body { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--color-ink);
+  color: var(--color-ink-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem; /* 17px minimum body text */
+  line-height: 1.65;
+}
+
+h1, h2, h3 { font-family: var(--font-heading); }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
+
+/* ---- Lens journey layout ---------------------------------------------------------------------------------
+   .motion is set on <html> by an inline script only when JavaScript runs and reduced motion is off. Pinned scenes,
+   focus-pull reveals and the overlay study panel exist only under it; otherwise everything is ordinary page flow. */
+
+.chapter-screen, .contact-screen { min-height: 100svh; }
+/* Wide screens: an empty gap before the contact screen, so the calm chapter has left before the lens turns. */
+.contact-gap { display: none; }
+@media (min-width: 1024px) and (min-aspect-ratio: 9/10) { .contact-gap { display: block; height: 60svh; } }
+/* Lens window (portrait screens): an empty band where the lens shows, so text never sits over it. A fixed band
+   before a block, or one that fills the space above the text on a screen-tall chapter. Same breakpoint as the
+   lens scene's portrait mode. */
+.lens-window { display: none; }
+@media not all and (min-aspect-ratio: 9/10) {
+  .lens-window { display: block; flex: none; width: 100%; height: 40svh; }
+  .lens-window-fill { flex: 1 1 auto; height: auto; min-height: 24svh; }
+}
+/* Phones without the live lens (no JavaScript, no WebGL, reduced motion, low power): the still of the lens stays
+   with the hero and scrolls away with it, so the text further down never sits over it. */
+@media not all and (min-aspect-ratio: 9/10) { [data-hero-mode="poster"] { position: absolute; bottom: auto; height: 100svh; } }
+
+/* Research: each study is two screens tall and its scene stays pinned while the lens element comes forward. */
+.motion .study-pin-wrap { height: 200svh; }
+.motion .study-pin { position: sticky; top: 0; }
+
+/* "Read the full study": the full study card. Inline without motion; with it, a solid scrollable panel over the page,
+   which is dimmed behind it (a wide shadow), with the menu hidden and the page held still while it is open. */
+.study-panel {
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+  background: #0f0d0c;
+  border-top: 1px solid rgb(239 230 214 / 0.15);
+}
+.motion .study-panel {
+  position: fixed; z-index: 50; top: 0; right: 0; bottom: 0;
+  width: min(62rem, 66vw); margin: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 3.5rem 3rem 4rem;
+  border-top: 0; border-left: 1px solid rgb(239 230 214 / 0.15);
+  box-shadow: 0 0 0 100vmax rgb(5 4 4 / 0.74);
+}
+html.motion:has(details.study-more[open]) { overflow: hidden; }
+html.motion:has(details.study-more[open]) header { visibility: hidden; }
+@media (max-width: 1023px), not all and (min-aspect-ratio: 9/10) { .motion .study-panel { left: 0; width: 100%; padding: 3rem 1.5rem 3rem; border-left: 0; } }
+.study-close { display: none; }
+.motion .study-close { display: flex; }
+
+/* The research card was written for light paper; on ink its text tokens switch to ivory, charts included. */
+.on-ink { --color-text: #efe6d6; --color-muted: #b5a994; --color-rule: rgb(239 230 214 / 0.16); --color-signal-ink: #e2bf8a; color: var(--color-ink-text); }
+
+/* Focus pull: text starts soft and comes into focus as it enters the view; pictures start softer, as if the lens
+   is still finding them. Mirador's three projects start at different depths (smaller = further back). */
+.reveal-ready [data-reveal] {
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-ready [data-reveal]:not([data-shown]) { opacity: 0; filter: blur(10px); transform: translateY(14px); }
+.reveal-ready [data-focus] { transition-duration: 1.5s, 1.5s, 1.6s; }
+.reveal-ready [data-focus]:not([data-shown]) { opacity: 0.12; filter: blur(22px); transform: scale(0.965); }
+.reveal-ready [data-depth="0"]:not([data-shown]) { transform: scale(0.95); }
+.reveal-ready [data-depth="1"]:not([data-shown]) { transform: scale(0.86); }
+.reveal-ready [data-depth="2"]:not([data-shown]) { transform: scale(1.08); }
+
+/* Readability: a soft falloff of ink behind text that can sit over the lens. A shadow, not a card: no edge, no fill
+   you can see as a shape, only enough darkening that the text always reads. */
+.readable { position: relative; isolation: isolate; }
+.readable::before {
+  content: ""; position: absolute; z-index: -1; inset: -18% -22% -18% -40%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(8 7 7 / 0.78), rgb(8 7 7 / 0.5) 55%, rgb(8 7 7 / 0) 100%);
+}
+
+/* Projects: one pinned stage on wide screens. The track is as tall as the projects need to be read one by one;
+   ProjectsFocus sets each slide's opacity and blur from the scroll position (a focus pull between projects) and the
+   lens blur. Narrower screens read the projects in ordinary page flow: a slide there is taller than the screen. */
+.project-slide { display: flex; min-height: 100svh; align-items: center; }
+/* The text starts on the same left edge as every other chapter (the centred 80rem column with its padding); the
+   screenshot column runs further right, to a 90rem column, so the screenshot can be the largest thing on screen. */
+.projects-grid { padding-left: 1.5rem; padding-right: 1.5rem; }
+@media (min-width: 640px) {
+  .projects-grid { padding-left: max(2.5rem, calc((100% - 80rem) / 2 + 2.5rem)); padding-right: max(4vw, calc((100% - 90rem) / 2 + 4vw)); }
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 9/10) {
+  .motion .projects-track { height: calc(var(--n) * 120svh); }
+  .motion .projects-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .motion .project-slide { position: absolute; inset: 0; min-height: 0; opacity: 0; }
+  .motion .project-slide[data-slide="0"] { opacity: 1; }
+}
+/* The live lens, softly out of focus while the projects are on screen (--lens-blur is only set there). */
+.lens-canvas { filter: blur(var(--lens-blur)); }

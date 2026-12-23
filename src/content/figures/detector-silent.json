@@ -1,0 +1,134 @@
+{
+  "source": {
+    "repo": "Ashwin-Projects/yolo11n-detector-reliability",
+    "commit": "c16900df5c91f05fc5968a8a7c3d2691d5dcf9de",
+    "file": "results/table.csv"
+  },
+  "families": [
+    {
+      "key": "blur",
+      "label": "Blur",
+      "points": [
+        {
+          "condition": "clean",
+          "recall": 0.6562193927522038,
+          "meanConfTp": 0.6861711984250083
+        },
+        {
+          "condition": "gaussian_blur_s1",
+          "recall": 0.6346718903036239,
+          "meanConfTp": 0.6777575559178253
+        },
+        {
+          "condition": "gaussian_blur_s2",
+          "recall": 0.5572967678746327,
+          "meanConfTp": 0.6770472065897524
+        },
+        {
+          "condition": "gaussian_blur_s3",
+          "recall": 0.38001958863858964,
+          "meanConfTp": 0.6609236925993998
+        }
+      ]
+    },
+    {
+      "key": "noise",
+      "label": "Noise",
+      "points": [
+        {
+          "condition": "clean",
+          "recall": 0.6562193927522038,
+          "meanConfTp": 0.6861711984250083
+        },
+        {
+          "condition": "gaussian_noise_s1",
+          "recall": 0.6136141038197845,
+          "meanConfTp": 0.6763575306579959
+        },
+        {
+          "condition": "gaussian_noise_s2",
+          "recall": 0.5352595494613125,
+          "meanConfTp": 0.66807358284555
+        },
+        {
+          "condition": "gaussian_noise_s3",
+          "recall": 0.4524975514201763,
+          "meanConfTp": 0.6434438952055328
+        }
+      ]
+    },
+    {
+      "key": "lowLight",
+      "label": "Low light",
+      "points": [
+        {
+          "condition": "clean",
+          "recall": 0.6562193927522038,
+          "meanConfTp": 0.6861711984250083
+        },
+        {
+          "condition": "low_light_s1",
+          "recall": 0.6542605288932419,
+          "meanConfTp": 0.6822245488623659
+        },
+        {
+          "condition": "low_light_s2",
+          "recall": 0.6361410381978453,
+          "meanConfTp": 0.6802479505217746
+        },
+        {
+          "condition": "low_light_s3",
+          "recall": 0.584720861900098,
+          "meanConfTp": 0.6758412211085084
+        }
+      ]
+    },
+    {
+      "key": "jpeg",
+      "label": "JPEG",
+      "points": [
+        {
+          "condition": "clean",
+          "recall": 0.6562193927522038,
+          "meanConfTp": 0.6861711984250083
+        },
+        {
+          "condition": "jpeg_s1",
+          "recall": 0.5754162585700294,
+          "meanConfTp": 0.6691551524020256
+        },
+        {
+          "condition": "jpeg_s2",
+          "recall": 0.4632713026444662,
+          "meanConfTp": 0.6340200066818495
+        },
+        {
+          "condition": "jpeg_s3",
+          "recall": 0.059255631733594515,
+          "meanConfTp": 0.49372627863214036
+        }
+      ]
+    },
+    {
+      "key": "fisheye",
+      "label": "Fisheye",
+      "points": [
+        {
+          "condition": "clean",
+          "recall": 0.6562193927522038,
+          "meanConfTp": 0.6861711984250083
+        },
+        {
+          "condition": "fisheye_s1",
+          "recall": 0.6121635094715853,
+          "meanConfTp": 0.6779928966531537
+        },
+        {
+          "condition": "fisheye_s2",
+          "recall": 0.5643465197796695,
+          "meanConfTp": 0.6704551236441205
+        }
+      ]
+    }
+  ]
+}

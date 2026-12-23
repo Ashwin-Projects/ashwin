@@ -1,0 +1,18 @@
+{
+  "source": {
+    "repo": "Ashwin-Projects/yolo-fisheye-reliability",
+    "commit": "54d6a065fe0f70ed69e8823f3834bdc4514dab1c",
+    "file": "report/report.pdf",
+    "tables": "Table 1 (IoU 0.3 rows, recall with 95% clip bootstrap intervals) and Table 2 (RAPiD by radial band, IoU 0.30)"
+  },
+  "full": [
+    { "label": "RAPiD 1024", "recall": 54.12, "low": 44.43, "high": 65.55 },
+    { "label": "YOLO11n 1024", "recall": 18.61, "low": 11.79, "high": 26.91 },
+    { "label": "YOLO11n 640", "recall": 11.26, "low": 6.0, "high": 17.78 }
+  ],
+  "radial": [
+    { "label": "Inner", "recall": 83.16, "low": 59.08, "high": 96.97 },
+    { "label": "Middle", "recall": 68.94, "low": 57.94, "high": 76.43 },
+    { "label": "Outer", "recall": 41.69, "low": 30.43, "high": 59.14 }
+  ]
+}
