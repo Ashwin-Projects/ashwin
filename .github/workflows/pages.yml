@@ -32,7 +32,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          # Empty for a user page (https://ashwin-projects.github.io/); a project page gets "/<repo>".
+          # "/ashwin" for this repository, so the site is https://ashwin-projects.github.io/ashwin/.
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           SITE_URL: ${{ steps.pages.outputs.origin }}
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
