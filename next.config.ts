@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-// Empty for the live user page (https://ashwin-projects.github.io/). Set PAGES_BASE_PATH (e.g. "/site") only to
-// serve from a sub-path.
-const basePath = process.env.PAGES_BASE_PATH ?? "";
+// The live site is the project page https://ashwin-projects.github.io/ashwin/, so every build uses /ashwin by default
+// (local preview included: http://localhost:3000/ashwin/). The deploy workflow passes the path GitHub reports.
+const basePath = process.env.PAGES_BASE_PATH ?? "/ashwin";
 
 const nextConfig: NextConfig = {
   output: "export",

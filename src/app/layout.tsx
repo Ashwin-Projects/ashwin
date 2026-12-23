@@ -8,16 +8,16 @@ const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap"
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
-// Link previews need absolute URLs, so they point at the live site (a user page, no base path). SITE_URL overrides it
-// for another address; the base path comes in through withBase().
+// Link previews need absolute URLs, so they point at the live site, https://ashwin-projects.github.io/ashwin/:
+// the origin (SITE_URL overrides it) plus the base path. Next joins this address with the paths below.
 const { title, description, shareImage, shareAlt } = site.meta;
-const image = { url: withBase(shareImage), width: 1200, height: 630, alt: shareAlt };
+const image = { url: shareImage, width: 1200, height: 630, alt: shareAlt };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? "https://ashwin-projects.github.io"),
+  metadataBase: new URL(withBase("/"), process.env.SITE_URL ?? "https://ashwin-projects.github.io"),
   title,
   description,
-  openGraph: { type: "website", title, description, url: withBase("/"), images: [image] },
+  openGraph: { type: "website", title, description, url: "/", images: [image] },
   twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 
