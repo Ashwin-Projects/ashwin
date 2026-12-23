@@ -422,6 +422,65 @@ test.describe("widths from 320 to 1920 px", () => {
   }
 });
 
+// ---- Planned research: no lens scale mark behind the words ------------------------------------------------------
+// On wide screens the engraved scale on the barrel passes behind this text. The text is made transparent (the ink
+// behind it stays), the screen is photographed and the brightest pixel under every line is measured: the scale's
+// marks are bright (about 110 to 200 of 255 before the fix), the barrel and ink behind the words are not (up to ~35 after).
+const MARK_LIMIT = 60;
+for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080]] as const) {
+  test(`Planned research at ${width}px: no scale mark shows behind its words`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await asCapableDevice(page);
+    await page.goto("./");
+    await expect.poll(() => frames(page), { timeout: 30_000 }).toBeGreaterThan(5);
+    const block = page.locator("#about .chapter-screen").nth(1);
+    await expect(block).toContainText("Planned research");
+    const top = await block.evaluate((el) => el.getBoundingClientRect().top + scrollY);
+    // The camera moves with the scroll, so look at the text a little above, at and below the middle of the screen.
+    for (const f of [-0.15, 0, 0.15]) {
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), Math.round(top + f * height));
+      await settled(page);
+      await page.waitForTimeout(1500);
+      const lines = await block.locator(".readable").evaluate((el) => {
+        const out: { x: number; y: number; w: number; h: number }[] = [];
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n; (n = walk.nextNode()); ) {
+          if (!n.textContent!.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          for (const q of range.getClientRects()) if (q.width > 1) out.push({ x: q.x, y: q.y, w: q.width, h: q.height });
+        }
+        return out;
+      });
+      const visible = lines.filter((l) => l.y > 70 && l.y + l.h < height);
+      expect(visible.length, `lines on screen at offset ${f}`).toBeGreaterThanOrEqual(4);
+      const hide = await page.addStyleTag({ content: ".readable, .readable * { color: transparent !important; background-color: transparent !important; border-color: transparent !important; }" });
+      await page.waitForTimeout(250);
+      const shot = await page.screenshot();
+      await hide.evaluate((el) => (el as Element).remove());
+      const brightest = await page.evaluate(async ({ b64, lines }) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${b64}`;
+        await img.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width; canvas.height = img.height;
+        const g = canvas.getContext("2d")!;
+        g.drawImage(img, 0, 0);
+        const k = img.width / innerWidth;
+        let max = 0;
+        for (const l of lines) {
+          const x = Math.max(0, Math.floor((l.x - 2) * k)), y = Math.max(0, Math.floor((l.y - 2) * k));
+          const w = Math.min(img.width - x, Math.ceil((l.w + 4) * k)), h = Math.min(img.height - y, Math.ceil((l.h + 4) * k));
+          const d = g.getImageData(x, y, w, h).data;
+          for (let i = 0; i < d.length; i += 4) max = Math.max(max, 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]);
+        }
+        return Math.round(max);
+      }, { b64: shot.toString("base64"), lines: visible });
+      expect(brightest, `brightest pixel behind the words at offset ${f}`).toBeLessThan(MARK_LIMIT);
+    }
+  });
+}
+
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("shows the still lens, no canvas, and every chapter in ordinary page flow", async ({ page }) => {

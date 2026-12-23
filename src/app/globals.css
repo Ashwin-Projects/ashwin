@@ -113,6 +113,15 @@ html.motion:has(details.study-more[open]) header { visibility: hidden; }
   background: radial-gradient(closest-side, rgb(8 7 7 / 0.78), rgb(8 7 7 / 0.5) 55%, rgb(8 7 7 / 0) 100%);
 }
 
+/* Planned research sits over the engraved scale on the barrel, whose bright tick marks would run through the words.
+   Wide screens: ink that stays dense across the whole text and fades only beyond it, so no mark shows behind a word. */
+@media (min-width: 1024px) and (min-aspect-ratio: 9/10) {
+  .readable-strong::before {
+    inset: -60% -40% -60% -50%;
+    background: radial-gradient(closest-side, rgb(8 7 7 / 0.93) 0, rgb(8 7 7 / 0.93) 64%, rgb(8 7 7 / 0.6) 78%, rgb(8 7 7 / 0.25) 90%, rgb(8 7 7 / 0) 100%);
+  }
+}
+
 /* Projects: one pinned stage on wide screens. The track is as tall as the projects need to be read one by one;
    ProjectsFocus sets each slide's opacity and blur from the scroll position (a focus pull between projects) and the
    lens blur. Narrower screens read the projects in ordinary page flow: a slide there is taller than the screen. */

@@ -5,10 +5,10 @@ import LensWindow from "@/components/journey/LensWindow";
 // one at a time, each in its own screen of clear space on the left.
 export default function WhoIAm() {
   const a = site.about;
-  const Block = ({ children, label }: { children: React.ReactNode; label: string }) => (
+  const Block = ({ children, label, strong = false }: { children: React.ReactNode; label: string; strong?: boolean }) => (
     <div className="chapter-screen mx-auto flex max-w-7xl flex-col justify-center px-6 py-24 sm:px-10 lg:flex-row lg:items-center lg:justify-start">
       <LensWindow className="mb-10" />
-      <div data-reveal className="readable max-w-[34rem]">
+      <div data-reveal className={`readable max-w-[34rem] ${strong ? "readable-strong" : ""}`}>
         <p className="text-[1.0625rem] text-label">{label}</p>
         <div className="mt-6 h-px w-16 bg-accent/70" aria-hidden />
         {children}
@@ -21,7 +21,7 @@ export default function WhoIAm() {
         <p className="mt-7 max-w-[30rem] text-[clamp(1.5rem,2.4vw,2rem)] font-light leading-[1.35] tracking-[-0.01em]">{a.body}</p>
         <p className="mt-6 text-[1.0625rem] leading-[1.7] text-ink-muted">{a.areas}</p>
       </Block>
-      <Block label={a.plannedHeading}>
+      <Block label={a.plannedHeading} strong>
         <p className="mt-7 text-[clamp(1.5rem,2.4vw,2rem)] font-light leading-[1.35] tracking-[-0.01em]">{a.planned}</p>
       </Block>
       <Block label={a.approachHeading}>
