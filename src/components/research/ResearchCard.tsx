@@ -11,7 +11,7 @@ export default function ResearchCard({ study }: { study: Study }) {
   return (
     <article id={study.id} className="border-t border-rule pt-10">
       <div className="max-w-3xl">
-        <p className="text-[0.9375rem] font-medium tracking-wide text-muted">{status}</p>
+        <p data-testid="status" className="text-[0.9375rem] font-medium tracking-wide text-muted">{status}</p>
         <h3 className="mt-3 text-2xl font-semibold leading-snug sm:text-[1.75rem]">{title}</h3>
         <p className="mt-5 text-muted">
           <span className="font-semibold text-text">Question. </span>

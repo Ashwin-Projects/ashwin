@@ -43,7 +43,7 @@ function Media({ c }: { c: Card }) {
     // Long lines wrap on narrow screens instead of scrolling sideways, so no line is cut off.
     return (
       <figure className="project-media">
-        <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[3px] border border-ink-text/15 bg-[#0c0a09] p-5 font-mono text-[0.8125rem] leading-[1.6] text-ink-text/90 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] sm:text-[0.9375rem]">
+        <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[3px] border border-ink-text/15 bg-[#0c0a09] p-5 font-mono text-[0.9375rem] leading-[1.6] text-ink-text/90 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
           {c.terminal.lines.join("\n")}
         </pre>
         <figcaption className="mt-3 text-[1.0625rem] text-ink-muted">

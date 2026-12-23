@@ -10,6 +10,9 @@ const r2 = (v: number) => Math.round(v * 100) / 100;   // drawing units to 0.01,
 const xs = (r: number) => r2(X0 + (r / 0.7) * (X1 - X0));  // recall 0..70%
 const ys = (c: number) => r2(Y1 - ((c - 0.45) / 0.25) * (Y1 - Y0)); // confidence 0.45..0.70
 const pct1 = (r: number) => `${(100 * r).toFixed(1)}%`;
+// Tick labels are HTML laid over the drawing (placed in % of it), so they stay 15px however small the drawing gets.
+const at = (x: number, y: number) => ({ left: `${((100 * x) / 280).toFixed(2)}%`, top: `${((100 * y) / 214).toFixed(2)}%`, color: MUTED });
+const TICK = "pointer-events-none absolute text-[0.9375rem] leading-none tabular-nums";
 
 export default function DetectorFigure({ alt }: { alt: string }) {
   return (
@@ -18,19 +21,10 @@ export default function DetectorFigure({ alt }: { alt: string }) {
         {data.families.map((f) => (
           <div key={f.key}>
             <h4 className="text-[1.0625rem] font-semibold">{f.label}</h4>
-            <svg viewBox="0 0 280 214" className="mt-2 w-full" aria-hidden>
-              {[0.5, 0.6, 0.7].map((c) => (
-                <g key={c}>
-                  <line x1={X0} x2={X1} y1={ys(c)} y2={ys(c)} stroke={GRID} />
-                  <text x={X0 - 8} y={ys(c) + 5} textAnchor="end" fontSize="14" fill={MUTED}>{c.toFixed(2)}</text>
-                </g>
-              ))}
-              {[0, 0.2, 0.4, 0.6].map((r) => (
-                <g key={r}>
-                  <line x1={xs(r)} x2={xs(r)} y1={Y0} y2={Y1} stroke={GRID} />
-                  <text x={xs(r)} y={Y1 + 22} textAnchor="middle" fontSize="14" fill={MUTED}>{Math.round(100 * r)}%</text>
-                </g>
-              ))}
+            <div className="relative mt-2" aria-hidden>
+            <svg viewBox="0 0 280 214" className="block w-full">
+              {[0.5, 0.6, 0.7].map((c) => <line key={c} x1={X0} x2={X1} y1={ys(c)} y2={ys(c)} stroke={GRID} />)}
+              {[0, 0.2, 0.4, 0.6].map((r) => <line key={r} x1={xs(r)} x2={xs(r)} y1={Y0} y2={Y1} stroke={GRID} />)}
               <polyline points={f.points.map((p) => `${xs(p.recall)},${ys(p.meanConfTp)}`).join(" ")} fill="none" stroke={IVORY} strokeOpacity="0.55" strokeWidth="2" />
               {f.points.map((p, i) => (
                 <circle key={p.condition} cx={xs(p.recall)} cy={ys(p.meanConfTp)} r={i === 0 ? 5 : 4.5}
@@ -39,6 +33,13 @@ export default function DetectorFigure({ alt }: { alt: string }) {
                 </circle>
               ))}
             </svg>
+            {[0.5, 0.6, 0.7].map((c) => (
+              <span key={c} className={`${TICK} -translate-x-full -translate-y-1/2`} style={at(X0 - 8, ys(c))}>{c.toFixed(2)}</span>
+            ))}
+            {[0, 0.2, 0.4, 0.6].map((r) => (
+              <span key={r} className={`${TICK} -translate-x-1/2`} style={at(xs(r), Y1 + 9)}>{Math.round(100 * r)}%</span>
+            ))}
+            </div>
           </div>
         ))}
         <div className="self-center text-[0.9375rem] leading-relaxed text-muted">

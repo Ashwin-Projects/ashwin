@@ -303,6 +303,29 @@ test.describe("on a phone", () => {
     await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
   });
 
+  test("Parsley's terminal, study status lines, chart labels and table text are at least 15px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto("./");
+    await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+    const smallest = (sel: string) => page.evaluate((sel) => {
+      let min = Infinity;
+      for (const root of document.querySelectorAll(sel)) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        for (let n; (n = walker.nextNode()); ) {
+          const el = n.parentElement!;
+          if (!n.textContent!.trim() || el.closest("title")) continue;
+          let px = parseFloat(getComputedStyle(el).fontSize);
+          const svg = el.closest("svg");
+          if (svg) px *= svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; // drawn text scales with the drawing
+          min = Math.min(min, px);
+        }
+      }
+      return min === Infinity ? 0 : min; // nothing found counts as a failure
+    }, sel);
+    for (const sel of ["#projects pre", "[data-testid=status]", "[data-testid=detector-chart]", "[data-testid=fisheye-chart]", "[data-testid=rapid-chart]", "article table"]) {
+      expect(await smallest(sel), sel).toBeGreaterThanOrEqual(15);
+    }
+  });
 });
 
 test.describe("widths from 320 to 1920 px", () => {
