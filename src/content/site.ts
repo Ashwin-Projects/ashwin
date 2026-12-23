@@ -340,9 +340,9 @@ export const site = {
     ],
     otherHeading: "Other projects",
     other: [
+      { label: "Office Resource Predictor: estimates daily office energy and water use, trained on synthetic data", href: `${GH}/office-resource-predictor` },
       { label: "DevMatch AI: competition teammate finder", href: `${GH}/teammate-finder` },
       { label: "Momentum: productivity tracking dashboard", href: `${GH}/momentum` },
-      { label: "BugBoulevard: multiplayer debugging game", href: `${GH}/BugBoulevard` },
     ] satisfies Link[],
   },
 

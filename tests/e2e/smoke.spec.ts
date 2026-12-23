@@ -328,6 +328,30 @@ test.describe("on a phone", () => {
   });
 });
 
+const OFFICE = {
+  label: "Office Resource Predictor: estimates daily office energy and water use, trained on synthetic data",
+  href: "https://github.com/Ashwin-Projects/office-resource-predictor",
+};
+for (const [w, h] of [[320, 640], [360, 780], [390, 844], [1440, 900]]) {
+  test(`Other projects starts with Office Resource Predictor, with no figures, and the line fits at ${w}px`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("./");
+    const list = page.locator("h2", { hasText: /^Other projects$/ }).locator("xpath=following-sibling::ul");
+    const first = list.locator("li a").first();
+    await expect(first).toHaveAttribute("href", OFFICE.href);
+    await expect(first).toHaveText(new RegExp(`^${OFFICE.label}`));
+    await expect(list.getByRole("link", { name: /BugBoulevard/ })).toHaveCount(0);
+    expect(await first.innerText(), "no accuracy figures").not.toMatch(/\d|R²|%/);
+    const fit = await first.evaluate((a) => {
+      const r = a.getBoundingClientRect();
+      return { left: r.left, right: r.right, overflow: a.scrollWidth - a.clientWidth };
+    });
+    expect(fit.left).toBeGreaterThanOrEqual(0);
+    expect(fit.right).toBeLessThanOrEqual(w);
+    expect(fit.overflow, "text cut off inside the link").toBeLessThanOrEqual(0);
+  });
+}
+
 test.describe("widths from 320 to 1920 px", () => {
   for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1024, 1366], [1280, 800], [1440, 900], [1920, 1080]]) {
     test(`no sideways scrolling at ${w}px`, async ({ page }) => {
