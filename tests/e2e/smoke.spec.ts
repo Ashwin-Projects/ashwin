@@ -510,4 +510,11 @@ test.describe("without JavaScript", () => {
     await expect(more.locator("article")).toBeVisible();
     for (const name of ["Email", "LinkedIn", "GitHub"]) await expect(page.locator("#contact").getByRole("link", { name })).toBeVisible();
   });
+
+  test("the #contact address itself lands on the contact links on a wide screen, with no script to help", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("./#contact");
+    await page.waitForTimeout(800);
+    for (const name of ["Email", "LinkedIn", "GitHub"]) await expect(page.locator("#contact").getByRole("link", { name })).toBeInViewport({ ratio: 1 });
+  });
 });

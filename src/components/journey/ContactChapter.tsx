@@ -1,13 +1,14 @@
 import { site } from "@/content/site";
 import LensWindow from "@/components/journey/LensWindow";
 
-// Chapter 7: the aperture closes; large links on the left, beside the lens.
+// Chapter 7: the aperture closes; large links on the left, beside the lens. The #contact anchor is the screen with the
+// links, not the section: on wide screens the section opens with an empty gap, and a jump to it showed only the lens.
 export default function ContactChapter() {
   const c = site.contact;
   return (
-    <section id="contact" data-stage="6" aria-labelledby="contact-h" className="text-ink-text">
+    <section data-stage="6" aria-labelledby="contact-h" className="text-ink-text">
       <div className="contact-gap" aria-hidden />
-      <div className="contact-screen mx-auto flex max-w-7xl flex-col justify-end px-6 pb-[14svh] pt-20 sm:px-10 lg:flex-row lg:items-center lg:justify-start lg:pb-0 lg:pt-24">
+      <div id="contact" className="contact-screen mx-auto flex max-w-7xl flex-col justify-end px-6 pb-[14svh] pt-20 sm:px-10 lg:flex-row lg:items-center lg:justify-start lg:pb-0 lg:pt-24">
         <LensWindow fill className="mb-8" />
         <div data-reveal className="readable max-w-[34rem]">
           <h2 id="contact-h" className="sr-only">{c.heading}</h2>
