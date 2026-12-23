@@ -63,7 +63,7 @@ export const site = {
       "For specialists: adversarial robustness, distribution shift and reliability of object detectors and vision-language models.",
     nextHeading: "Next",
     next:
-      "Studying typographic and scene-text attacks on vision-language models: AI that reads images can be misled by text written in the scene, such as a sign or a note.",
+      "Typographic and scene-text attacks on vision-language models: AI that reads images can be misled by text written in the scene, such as a sign or a note.",
     howIWorkHeading: "How I work",
     howIWork: [
       "Design documents before code. Each study starts with a written plan of the question, method and analysis.",
