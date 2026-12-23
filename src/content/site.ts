@@ -3,6 +3,7 @@
 const GH = "https://github.com/Ashwin-Projects";
 
 export type Link = { label: string; href: string };
+export type NavLink = Link & { short?: string }; // short: the label on phones, where space is tight
 
 export type Study = {
   id: string;
@@ -50,10 +51,10 @@ export const site = {
 
   nav: [
     { label: "Research", href: "#research" },
-    { label: "Experience", href: "#experience" },
+    { label: "Experience", short: "Work", href: "#experience" },
     { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
-  ] satisfies Link[],
+  ] satisfies NavLink[],
 
   about: {
     heading: "What I do",

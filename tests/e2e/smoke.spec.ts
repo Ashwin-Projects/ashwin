@@ -270,6 +270,22 @@ test("served from /ashwin/: fonts, images, the CV and the share image load there
 });
 
 test.describe("on a phone", () => {
+  for (const width of [320, 360, 390, 414]) {
+    test(`menu shows every section (Experience as Work) with nothing cut off at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 740 });
+      await page.goto("./");
+      const menu = page.getByRole("navigation", { name: "Sections" });
+      await expect(menu.getByRole("link", { name: "Work" })).toHaveAttribute("href", "#experience");
+      for (const name of ["Research", "Work", "Projects", "Contact", "CV"]) await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
+      const boxes = await page.locator("header a").evaluateAll((as) => as.map((a) => { const r = a.getBoundingClientRect(); return { t: a.textContent, l: r.left, r: r.right, sw: a.scrollWidth, cw: a.clientWidth }; }));
+      for (const b of boxes) {
+        expect(b.l, b.t!).toBeGreaterThanOrEqual(0);
+        expect(b.r, b.t!).toBeLessThanOrEqual(width);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  }
+
   test("the Full numbers table scrolls by keyboard, with a label and a visible focus ring", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto("./");
