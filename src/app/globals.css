@@ -60,6 +60,9 @@ h1, h2, h3 { font-family: var(--font-heading); }
   .lens-window { display: block; flex: none; width: 100%; height: 40svh; }
   .lens-window-fill { flex: 1 1 auto; height: auto; min-height: 24svh; }
 }
+/* A pinned study scene cannot be scrolled past its own bottom edge, so on a short phone its lens band gives way
+   before its text does (the band may shrink to 10svh); otherwise "Read the full study" sat below the screen. */
+@media not all and (min-aspect-ratio: 9/10) { .motion .study-pin .lens-window-fill { min-height: 10svh; } }
 /* Phones without the live lens (no JavaScript, no WebGL, reduced motion, low power): the still of the lens stays
    with the hero and scrolls away with it, so the text further down never sits over it. */
 @media not all and (min-aspect-ratio: 9/10) { [data-hero-mode="poster"] { position: absolute; bottom: auto; height: 100svh; } }
